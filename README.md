@@ -59,3 +59,7 @@ That builds WriteWorlds and puts it in Applications. To update, run `git pull`, 
 | `ui/` | The page |
 
 `npm test` checks the files side. `npm run test:app` drives the real app.
+
+## Credits
+
+Designed by [luke](https://github.com/ltt026), built with Claude.
