@@ -344,7 +344,7 @@ function mentionList(found) {
 // ---- go to anything ----
 
 function palette(choose) {
-  if (!state.open || document.querySelector('dialog')) return;
+  if (!state.open || document.querySelector('dialog[open]')) return;
   let results = [], at = 0, asked = 0;
   const list = h('div', { class: 'results', role: 'listbox', id: 'results' });
   const input = h('input', { type: 'text', placeholder: choose ? 'Add it to which entry, thread or chapter?' : 'Search names and text', 'aria-label': 'Search', role: 'combobox', 'aria-controls': 'results', 'aria-expanded': 'true' });
@@ -421,7 +421,7 @@ window.ww.on(async (name, data) => {
   }
   if (name === 'menu') {
     if (['newWorld', 'openFolder', 'chooseBackup'].includes(data)) return go(data);
-    if (!state.open || document.querySelector('dialog')) return;
+    if (!state.open || document.querySelector('dialog[open]')) return;
     if (data === 'search') palette();
     else if (data === 'focus') document.querySelector('#app').classList.toggle('focus');
     else if (data.startsWith('tab-')) pickTab(data.slice(4));
