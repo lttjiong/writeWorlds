@@ -136,6 +136,7 @@ try {
   console.log('App test passed.');
 } catch (e) {
   console.error(e); process.exitCode = 1;
+  console.error('On screen:', await page.evaluate(() => JSON.stringify({ title: document.querySelector('#title')?.value, text: document.body.innerText.slice(0, 1500), focus: document.activeElement?.outerHTML.slice(0, 200) })).catch(String));
   await page.screenshot({ path: path.join(os.tmpdir(), 'writeworlds-failed.png'), timeout: 3000 }).catch(() => {});
 } finally {
   const kill = setTimeout(() => el.process().kill('SIGKILL'), 5000);
