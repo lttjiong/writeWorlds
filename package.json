@@ -1,0 +1,37 @@
+{
+  "name": "writeworlds",
+  "productName": "WriteWorlds",
+  "version": "0.1.0",
+  "description": "Write a long story and keep its world straight",
+  "author": "ltt026",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && electron .",
+    "install-app": "npm run build && node scripts/install-app.js",
+    "test": "node --test test/*.test.mjs",
+    "test:app": "npm run build && node test/app.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@electron/packager": "^20.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "electron": "^45.8.3",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

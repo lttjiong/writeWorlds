@@ -1,0 +1,18 @@
+name: Test on a Mac
+on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: Build the app and drive it
+        run: |
+          npm run build
+          node scripts/install-app.js --build-only
+          APP="$(ls -d out/*/WriteWorlds.app)/Contents/MacOS/WriteWorlds" node test/app.mjs
